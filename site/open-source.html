@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Source — Claude Club</title>
+  <meta name="description" content="Open Source, explained in plain English: code anyone can read, use, and improve. With an interactive fork-the-recipe demo." />
+  <meta name="theme-color" content="#f2eee3" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="82" font-size="88" fill="%23d97757">✳</text></svg>' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-slug="open-source" data-related="github,pull-request,branch,markdown,env-file">
+  <nav id="cc-nav"></nav>
+
+  <main>
+    <div class="wrap">
+
+      <header class="lesson-head">
+        <div class="topic-label" id="cc-topic-label"></div>
+        <h1>Open Source</h1>
+        <p class="tldr"><b>TLDR</b>Code anyone can read, use, and improve.</p>
+      </header>
+
+      <article class="prose">
+
+<p>
+  Picture a famous restaurant publishing its best recipe on the wall. Anyone can read it.
+  Anyone can cook from it. If someone discovers a better oven temperature, they can send
+  the improvement back to the chef.
+</p>
+
+<p>
+  That is open source. The code is not hidden inside one company. It is out in the open,
+  usually on <a href="github.html">GitHub</a>, where people can learn from it, use it,
+  copy it under its license, and propose improvements.
+</p>
+
+<p><strong>Open source is code anyone can inspect, use, adapt, and improve in public.</strong></p>
+
+<section class="widget" aria-label="Open source fork the recipe demo">
+  <div class="widget-bar"><span class="dot"></span> Try it — fork the recipe</div>
+  <div class="widget-body">
+    <p style="margin-bottom:0.9rem; color:var(--ink-soft);">
+      Start with a public recipe. Read it, use it, fork your own copy, then send an
+      improvement back as a pull request.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.7rem; margin-bottom:0.9rem;">
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>📖 Public code</b><br><span id="os-public" style="font-family:var(--mono); font-size:0.78rem;">visible</span>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>🍳 Your copy</b><br><span id="os-copy" style="font-family:var(--mono); font-size:0.78rem;">none yet</span>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>🤝 Community</b><br><span id="os-community" style="font-family:var(--mono); font-size:0.78rem;">watching</span>
+      </div>
+    </div>
+
+    <div class="wrow" style="margin-bottom:0.8rem;">
+      <button class="wbtn primary" id="os-read">Read</button>
+      <button class="wbtn" id="os-use">Use it</button>
+      <button class="wbtn" id="os-fork">Fork a copy</button>
+      <button class="wbtn" id="os-improve">Send improvement</button>
+    </div>
+
+    <div class="wmeter" style="margin-bottom:0.8rem;"><i id="os-meter" style="width:20%;"></i></div>
+    <div class="wlog" id="os-log"><span class="dim">The recipe is public. Start by reading it.</span></div>
+  </div>
+  <p class="widget-hint">Open source does not mean ownerless. The license and maintainers decide what is allowed and what lands.</p>
+</section>
+
+<h2>Free to read is only step one</h2>
+
+<p>
+  The magic is not just that you can see the code. It is that the code comes with
+  permission rules, called a license, that explain what you can do with it. Some projects
+  are generous. Some require credit. Some have stricter rules. The public kitchen still
+  has house rules.
+</p>
+
+<p>
+  The community layer matters too. Maintainers review changes, answer issues, and decide
+  the direction. A random person can open a <a href="pull-request.html">pull request</a>,
+  but the maintainers decide whether that improvement becomes part of the official recipe.
+</p>
+
+<h2>This is why modern building moves so fast</h2>
+
+<p>
+  Most software is assembled from open source pieces: databases, web frameworks, icons,
+  testing tools, AI libraries, deployment helpers. You are not starting with a blank
+  kitchen. You are walking into a world where millions of good tools are already on the
+  shelf.
+</p>
+
+<div class="callout">
+  One important boundary: public code is public forever. Never put API keys, private
+  customer files, or personal secrets in an open source repo. Keep secrets in an
+  <a href="env-file.html">env file</a> that does not get committed.
+</div>
+
+<h2>What this unlocks for you</h2>
+
+<ul>
+  <li>You can read real production code instead of learning only from tutorials</li>
+  <li>You can use battle-tested tools without building everything from scratch</li>
+  <li>You can ask Claude to explain a repo, summarize its <a href="markdown.html">README</a>, or show the entry points</li>
+  <li>You can contribute fixes publicly and build a track record</li>
+</ul>
+
+<p><strong>Open source is the world's shared workshop. Learn from it, build with it, and give back when you can.</strong></p>
+
+      </article>
+
+      <section class="quiz-wrap">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>✓ Check yourself</span><span class="quiz-score"></span></div>
+
+<div class="q">
+  <p class="q-text">1. What makes code open source?</p>
+  <div class="opts">
+    <button class="opt">It is code with no owner and no rules</button>
+    <button class="opt" data-correct>People can read it, use it under its license, and propose improvements</button>
+    <button class="opt">It is code that only works on GitHub</button>
+  </div>
+  <div class="why">Open source is public and permissioned. The license and maintainers still matter.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">2. You find an open source library that solves 80% of your problem. What is the normal move?</p>
+  <div class="opts">
+    <button class="opt" data-correct>Check the license, use it properly, and build on top of it</button>
+    <button class="opt">Copy it secretly and delete the author's name</button>
+    <button class="opt">Never use public code because real apps must be handwritten</button>
+  </div>
+  <div class="why">Modern software is built from shared parts. The professional move is to respect the license and use the right tool.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">3. Why should secrets never go into an open source repo?</p>
+  <div class="opts">
+    <button class="opt">Because GitHub cannot store text files</button>
+    <button class="opt">Because open source code runs slower</button>
+    <button class="opt" data-correct>Because public repos are scanned and copied; exposed keys should be treated as compromised</button>
+  </div>
+  <div class="why">Public means public. Keep secrets out of the code and rotate anything that leaks.</div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="complete-bar" id="cc-complete-bar"></section>
+
+      <section class="related">
+        <h3>Related lessons</h3>
+        <div class="chips" id="cc-related"></div>
+      </section>
+
+      <nav class="pager" id="cc-pager"></nav>
+    </div>
+  </main>
+
+  <footer id="cc-footer"></footer>
+  <script src="app.js"></script>
+  <script>
+
+(function () {
+  var level = 20;
+  function g(id) { return document.getElementById(id); }
+  function set(msg) { g("os-meter").style.width = level + "%"; g("os-log").innerHTML = msg; }
+  g("os-read").addEventListener("click", function () { level = Math.max(level, 40); g("os-public").textContent = "readable ✓"; set("📖 You read the public code and its README. You can learn how the recipe works before using it."); });
+  g("os-use").addEventListener("click", function () { level = Math.max(level, 58); g("os-copy").textContent = "installed"; set("🍳 You used the library under its license. You did not have to invent the oven from scratch."); });
+  g("os-fork").addEventListener("click", function () { level = Math.max(level, 76); g("os-copy").textContent = "forked copy"; set("🌿 Fork created. Your copy can change safely without touching the original project."); });
+  g("os-improve").addEventListener("click", function () { level = 100; g("os-community").textContent = "PR opened"; set("🤝 You sent an improvement back. Maintainers can review it and decide whether it joins the official recipe."); });
+  set("The recipe is public. Start by reading it.");
+})();
+
+  </script>
+</body>
+</html>

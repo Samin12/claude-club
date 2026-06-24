@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Markdown — Claude Club</title>
+  <meta name="description" content="Markdown, explained in plain English: plain text that formats itself. With an interactive live editor." />
+  <meta name="theme-color" content="#f2eee3" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="82" font-size="88" fill="%23d97757">✳</text></svg>' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-slug="markdown" data-related="claude-md,github,open-source,commit,system-prompt">
+  <nav id="cc-nav"></nav>
+
+  <main>
+    <div class="wrap">
+
+      <header class="lesson-head">
+        <div class="topic-label" id="cc-topic-label"></div>
+        <h1>Markdown</h1>
+        <p class="tldr"><b>TLDR</b>Plain text that formats itself.</p>
+      </header>
+
+      <article class="prose">
+
+        <p>
+          Markdown is the napkin version of a beautifully formatted document. You write plain
+          text with tiny signals — a hash for a heading, stars for bold, dashes for bullets — and
+          the computer turns it into clean formatting.
+        </p>
+
+        <p>
+          Developers use it everywhere because it stays readable before and after formatting.
+          A README on <a href="github.html">GitHub</a>, notes for Claude, project docs,
+          lesson outlines, changelogs — all of them can be Markdown.
+        </p>
+
+        <p><strong>Markdown is plain text with simple marks that turn into headings, lists, links, code, and emphasis.</strong></p>
+
+        <section class="widget" aria-label="Markdown live editor">
+          <div class="widget-bar"><span class="dot"></span> Try it — write plain, see formatted</div>
+          <div class="widget-body">
+            <p style="margin-bottom:0.9rem; color:var(--ink-soft);">
+              Edit the plain text on the left. The preview on the right formats it instantly.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0.8rem; margin-bottom:0.8rem;">
+              <div>
+                <div style="font-family:var(--sans); font-size:0.74rem; font-weight:800; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.35rem;">Plain Markdown</div>
+                <textarea id="md-input" style="width:100%; min-height:210px; resize:vertical; border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:var(--card); font-family:var(--mono); font-size:0.78rem; line-height:1.55; color:var(--ink);"># Launch checklist
+
+**Goal:** ship the page.
+
+- Write the copy
+- Test the buttons
+- Deploy to [here.now](https://here.now)
+
+`index.html` is the front door.</textarea>
+              </div>
+              <div>
+                <div style="font-family:var(--sans); font-size:0.74rem; font-weight:800; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.35rem;">Formatted preview</div>
+                <div id="md-preview" style="min-height:210px; border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:var(--bg-deep); font-family:var(--sans); font-size:0.88rem; line-height:1.55;"></div>
+              </div>
+            </div>
+            <div class="wlog" id="md-log">Plain text in, formatted document out. Still readable if the formatter disappears.</div>
+          </div>
+          <p class="widget-hint">The trick is that the raw text remains human-readable. That is why Markdown works so well with AI tools.</p>
+        </section>
+
+        <h2>Why developers prefer it</h2>
+
+        <p>
+          A Word document hides formatting inside the file. Markdown puts formatting in the text
+          itself. You can copy it into chat, review changes in <a href="commit.html">commits</a>,
+          save it in a repo, and ask Claude to edit it without wrestling a document editor.
+        </p>
+
+        <p>
+          That is why <a href="claude-md.html">CLAUDE.md</a> is a Markdown file. It can hold
+          headings, checklists, code blocks, links, and house rules, but it is still just text in
+          your project. No fancy app required. No mystery format.
+        </p>
+
+        <h2>The marks you use most</h2>
+
+        <ul>
+          <li><code># Heading</code> makes a big heading</li>
+          <li><code>**bold**</code> makes important words stand out</li>
+          <li><code>- item</code> makes a bullet list</li>
+          <li><code>[text](https://example.com)</code> makes a link</li>
+          <li><code>`code`</code> marks commands, filenames, and short snippets</li>
+        </ul>
+
+        <div class="callout">
+          Markdown is not programming. It is a light markup language: a way to mark the shape of
+          your text so another tool can render it nicely.
+        </div>
+
+        <h2>What this unlocks for you</h2>
+
+        <ul>
+          <li>You can write clean docs, prompts, and notes that look good anywhere</li>
+          <li>You can read project READMEs without feeling like they are code</li>
+          <li>You can ask Claude for structured output using headings and bullets</li>
+          <li>You can keep docs in <a href="open-source.html">open source</a> repos where every change is reviewable</li>
+        </ul>
+
+        <p><strong>Markdown is the sweet spot: simple enough to type, structured enough to ship.</strong></p>
+
+      </article>
+
+      <section class="quiz-wrap">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>✓ Check yourself</span><span class="quiz-score"></span></div>
+
+<div class="q">
+  <p class="q-text">1. What is Markdown?</p>
+  <div class="opts">
+    <button class="opt">A programming language for building apps</button>
+    <button class="opt" data-correct>Plain text with simple marks that turn into formatting</button>
+    <button class="opt">A private file format that only GitHub can open</button>
+  </div>
+  <div class="why">Markdown stays readable as raw text, then renders into headings, lists, links, code, and emphasis.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">2. Why is Markdown useful for AI work?</p>
+  <div class="opts">
+    <button class="opt" data-correct>It gives Claude structure while staying easy to copy, edit, and review</button>
+    <button class="opt">It hides the instructions from humans</button>
+    <button class="opt">It makes prompts run faster automatically</button>
+  </div>
+  <div class="why">Headings, bullets, and code blocks help both humans and AI see the shape of the document.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">3. Which Markdown text creates a link?</p>
+  <div class="opts">
+    <button class="opt">link: example dot com</button>
+    <button class="opt">**https://example.com**</button>
+    <button class="opt" data-correct>[Example](https://example.com)</button>
+  </div>
+  <div class="why">Square brackets hold the visible text; parentheses hold the URL.</div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="complete-bar" id="cc-complete-bar"></section>
+
+      <section class="related">
+        <h3>Related lessons</h3>
+        <div class="chips" id="cc-related"></div>
+      </section>
+
+      <nav class="pager" id="cc-pager"></nav>
+    </div>
+  </main>
+
+  <footer id="cc-footer"></footer>
+  <script src="app.js"></script>
+  <script>
+
+    (function () {
+      var input = document.getElementById("md-input");
+      var out = document.getElementById("md-preview");
+      function esc(s) { return s.replace(/[&<>]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+      function inline(s) {
+        s = esc(s);
+        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        return s;
+      }
+      function render() {
+        var lines = input.value.split(/\n/), html = '', inList = false;
+        lines.forEach(function (line) {
+          if (/^#\s+/.test(line)) { if (inList) { html += '</ul>'; inList = false; } html += '<h2 style="margin:0 0 .45rem; font-size:1.25rem;">' + inline(line.replace(/^#\s+/, '')) + '</h2>'; }
+          else if (/^-\s+/.test(line)) { if (!inList) { html += '<ul style="margin:.3rem 0 .7rem;">'; inList = true; } html += '<li>' + inline(line.replace(/^-\s+/, '')) + '</li>'; }
+          else if (line.trim() === '') { if (inList) { html += '</ul>'; inList = false; } html += '<div style="height:.35rem"></div>'; }
+          else { if (inList) { html += '</ul>'; inList = false; } html += '<p style="margin:.25rem 0 .65rem;">' + inline(line) + '</p>'; }
+        });
+        if (inList) html += '</ul>';
+        out.innerHTML = html;
+      }
+      input.addEventListener('input', render);
+      render();
+    })();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technical Debt — Claude Club</title>
+  <meta name="description" content="Technical Debt, explained in plain English: shortcuts now, interest later. With an interactive debt meter." />
+  <meta name="theme-color" content="#f2eee3" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="82" font-size="88" fill="%23d97757">✳</text></svg>' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-slug="technical-debt" data-related="refactoring,yagni,kiss,dry,vibe-coding">
+  <nav id="cc-nav"></nav>
+
+  <main>
+    <div class="wrap">
+
+      <header class="lesson-head">
+        <div class="topic-label" id="cc-topic-label"></div>
+        <h1>Technical Debt</h1>
+        <p class="tldr"><b>TLDR</b>Shortcuts now. Interest later.</p>
+      </header>
+
+      <article class="prose">
+
+<p>
+  A restaurant can survive one shortcut: stack the dirty pans in the closet, skip the
+  label maker, patch the wobbly shelf with tape. Dinner goes out faster tonight. Then
+  tomorrow's prep starts late because nobody can find the good pan.
+</p>
+
+<p>
+  Technical debt is the software version of that bargain. You choose speed now, but the
+  shortcut charges interest every time someone has to change the code later.
+</p>
+
+<p><strong>Technical debt is the future cost created by shortcuts you take today.</strong></p>
+
+<section class="widget" aria-label="Technical debt meter">
+  <div class="widget-bar"><span class="dot"></span> Try it — the debt meter</div>
+  <div class="widget-body">
+    <p style="margin-bottom:0.9rem; color:var(--ink-soft);">
+      Ship shortcuts to move faster today. Then add a feature and watch the interest.
+      Refactor to pay it down.
+    </p>
+
+    <div style="display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap; margin-bottom:0.5rem; font-family:var(--sans); font-weight:700; color:var(--ink-soft);">
+      <span>Debt load: <b id="td-score" style="color:var(--accent);">0</b></span>
+      <span>Next feature cost: <b id="td-cost">1 day</b></span>
+    </div>
+    <div class="wmeter" style="margin-bottom:0.9rem;"><i id="td-meter" style="width:0%;"></i></div>
+
+    <div class="wrow" style="margin-bottom:0.8rem;">
+      <button class="wbtn danger" id="td-shortcut">Ship shortcut</button>
+      <button class="wbtn" id="td-feature">Add feature</button>
+      <button class="wbtn primary" id="td-refactor">Refactor payment</button>
+      <button class="wbtn" id="td-reset">Reset</button>
+    </div>
+
+    <div id="td-tags" style="display:flex; flex-wrap:wrap; gap:6px; min-height:32px; margin-bottom:0.8rem;"></div>
+    <div class="wlog" id="td-log"><span class="dim">Clean kitchen. Shipping is boring in the best way.</span></div>
+  </div>
+  <p class="widget-hint">Debt is not evil. Hidden debt is evil. Know what shortcut you took, why, and when you will pay it down.</p>
+</section>
+
+<h2>Debt can be a smart trade</h2>
+
+<p>
+  The word sounds bad, but debt is not automatically wrong. If the building is on fire,
+  you patch the leak now and tidy the pipe routing later. If a demo is tomorrow, you may
+  accept a rough edge. The professional part is naming the shortcut instead of pretending
+  it is clean.
+</p>
+
+<p>
+  Trouble starts when every quick patch becomes the new floor. The next feature takes a
+  little longer. Then every change needs five weird side fixes. Then nobody wants to touch
+  the code because one tiny edit breaks checkout, email, and reporting at the same time.
+</p>
+
+<h2>Refactoring is repayment</h2>
+
+<p>
+  You just came from <a href="refactoring.html">refactoring</a>: same behavior, cleaner
+  insides. That is how debt gets paid. Better names, less duplication, deleted dead code,
+  smaller functions, clearer boundaries. No flashy user-visible change, but the interest
+  rate drops.
+</p>
+
+<p>
+  Principles like <a href="kiss.html">KISS</a>, <a href="dry.html">DRY</a>, and
+  <a href="yagni.html">YAGNI</a> are debt prevention. Keep it simple, write it once, and
+  do not build imaginary future features. The cheapest debt is the shortcut you never
+  take.
+</p>
+
+<div class="callout">
+  Useful prompt for Claude: <em>"Find the technical debt in this code. Separate urgent
+  risks from harmless mess. Suggest the smallest refactor that lowers future cost without
+  changing behavior."</em>
+</div>
+
+<h2>What this unlocks for you</h2>
+
+<ul>
+  <li>You can hear "we need cleanup time" as a business decision, not developer fussiness</li>
+  <li>You can make deliberate tradeoffs: ship now, write down the debt, repay soon</li>
+  <li>You can spot when vibe-coded projects need cleanup before more features pile on</li>
+  <li>You can ask for repayment that preserves behavior instead of a risky rewrite</li>
+</ul>
+
+<p><strong>Technical debt is speed borrowed from the future. Pay interest forever, or pay the principal on purpose.</strong></p>
+
+      </article>
+
+      <section class="quiz-wrap">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>✓ Check yourself</span><span class="quiz-score"></span></div>
+
+<div class="q">
+  <p class="q-text">1. What is technical debt?</p>
+  <div class="opts">
+    <button class="opt">A bill from your hosting company</button>
+    <button class="opt" data-correct>The future cost created by shortcuts taken today</button>
+    <button class="opt">Any code written by a junior developer</button>
+  </div>
+  <div class="why">Debt is the trade: faster now, slower later unless you pay it down.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">2. Is technical debt always bad?</p>
+  <div class="opts">
+    <button class="opt" data-correct>No — it can be a deliberate trade if you name it, limit it, and repay it</button>
+    <button class="opt">Yes — every shortcut means the project is ruined</button>
+    <button class="opt">No — if users cannot see it, it never matters</button>
+  </div>
+  <div class="why">Smart teams sometimes borrow speed. They just do not pretend the loan is free.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">3. What is the usual way to pay down technical debt?</p>
+  <div class="opts">
+    <button class="opt">Add more features on top so the old mess is hidden</button>
+    <button class="opt">Delete the whole project immediately</button>
+    <button class="opt" data-correct>Refactor: improve the inside while keeping behavior the same</button>
+  </div>
+  <div class="why">Refactoring lowers the future cost without surprising users.</div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="complete-bar" id="cc-complete-bar"></section>
+
+      <section class="related">
+        <h3>Related lessons</h3>
+        <div class="chips" id="cc-related"></div>
+      </section>
+
+      <nav class="pager" id="cc-pager"></nav>
+    </div>
+  </main>
+
+  <footer id="cc-footer"></footer>
+  <script src="app.js"></script>
+  <script>
+
+(function () {
+  var debt = 0;
+  var tags = [];
+  function g(id) { return document.getElementById(id); }
+  function render(msg) {
+    debt = Math.max(0, Math.min(10, debt));
+    g("td-score").textContent = debt;
+    g("td-cost").textContent = (1 + Math.floor(debt / 2)) + " day" + (debt >= 2 ? "s" : "");
+    g("td-meter").style.width = (debt * 10) + "%";
+    g("td-tags").innerHTML = tags.map(function (t) { return '<span style="font-family:var(--sans); font-size:0.75rem; font-weight:700; padding:4px 8px; border-radius:999px; background:var(--accent-faint); border:1px solid var(--accent-soft);">' + t + '</span>'; }).join('');
+    g("td-log").innerHTML = msg;
+  }
+  g("td-shortcut").addEventListener("click", function () { debt += 2; tags.push("shortcut"); render("⚡ You shipped faster by skipping cleanup. Tonight is faster; every future change now drags a little more."); });
+  g("td-feature").addEventListener("click", function () { var days = 1 + Math.floor(debt / 2); render("🧾 New feature estimate: " + days + " day" + (days > 1 ? "s" : "") + ". The feature did not get harder — the kitchen got messier."); });
+  g("td-refactor").addEventListener("click", function () { debt -= 3; tags = tags.slice(0, Math.max(0, tags.length - 1)); render("🧹 Refactor payment made. No new feature shipped, but the next feature got cheaper."); });
+  g("td-reset").addEventListener("click", function () { debt = 0; tags = []; render("Clean kitchen. Shipping is boring in the best way."); });
+  render("Clean kitchen. Shipping is boring in the best way.");
+})();
+
+  </script>
+</body>
+</html>

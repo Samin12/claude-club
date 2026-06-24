@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Async — Claude Club</title>
+  <meta name="description" content="Async, explained in plain English: work that does not wait in line. With an interactive coffee shop timing demo." />
+  <meta name="theme-color" content="#f2eee3" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="82" font-size="88" fill="%23d97757">✳</text></svg>' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-slug="async" data-related="worker,queue,job,process,serverless">
+  <nav id="cc-nav"></nav>
+
+  <main>
+    <div class="wrap">
+
+      <header class="lesson-head">
+        <div class="topic-label" id="cc-topic-label"></div>
+        <h1>Async</h1>
+        <p class="tldr"><b>TLDR</b>Work that doesn't wait in line.</p>
+      </header>
+
+      <article class="prose">
+
+<p>
+  At a bad coffee shop, the cashier takes one order, walks away, makes the drink, hands it
+  over, then comes back for the next customer. Everyone waits behind one latte.
+</p>
+
+<p>
+  At a good coffee shop, the cashier takes your order, hands the ticket to the barista,
+  and immediately takes the next order while drinks are made in the background. That is
+  async.
+</p>
+
+<p><strong>Async means starting work that takes time, then letting the rest of the program keep moving while that work finishes.</strong></p>
+
+<section class="widget" aria-label="Async coffee shop simulator">
+  <div class="widget-bar"><span class="dot"></span> Try it — sync line vs async line</div>
+  <div class="widget-body">
+    <p style="margin-bottom:0.9rem; color:var(--ink-soft);">
+      Serve three customers the slow way, then the async way. Same drinks. Different line.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.8rem; margin-bottom:0.8rem;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>🚶 Line</b>
+        <div id="as-line" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:0.6rem;"></div>
+      </div>
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>☕ Barista work</b>
+        <div id="as-work" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:0.6rem; min-height:30px;"></div>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>✅ Served</b>
+        <div id="as-done" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:0.6rem; min-height:30px;"></div>
+      </div>
+    </div>
+
+    <div class="wrow" style="margin-bottom:0.8rem;">
+      <button class="wbtn danger" id="as-sync">Serve sync</button>
+      <button class="wbtn primary" id="as-async">Serve async</button>
+      <button class="wbtn" id="as-reset">Reset</button>
+    </div>
+
+    <div class="wlog" id="as-log"><span class="dim">Three customers are waiting. Try sync first, then reset and try async.</span></div>
+  </div>
+  <p class="widget-hint">Async does not mean faster coffee. It means the cashier is not frozen while the coffee brews.</p>
+</section>
+
+<h2>The waiting is the problem</h2>
+
+<p>
+  Programs constantly ask slow things for help: fetch data from an API, upload a file,
+  send an email, call an AI model, wait for a payment provider. If the whole program
+  freezes every time it waits, users feel it immediately.
+</p>
+
+<p>
+  Async changes the shape of that wait. The program starts the slow task, gets a promise
+  that the result will come back later, and keeps handling other work. When the result
+  returns, the program picks up the next step. Order taken, ticket handed off, line keeps
+  moving.
+</p>
+
+<h2>How this connects to workers and queues</h2>
+
+<p>
+  Async is the broad idea: do not block the line while waiting. <a href="worker.html">Workers</a>
+  and <a href="queue.html">queues</a> are one common way to make that real for heavier jobs.
+  The app writes a ticket, a worker runs the <a href="job.html">job</a>, and the user keeps
+  browsing.
+</p>
+
+<p>
+  For small waits, async can happen inside one program. For big waits, the work may move
+  to another process, serverless function, or worker pool. Same instinct: keep the front
+  door responsive.
+</p>
+
+<div class="callout">
+  You will see async symptoms everywhere: loading spinners, progress bars, "we'll email
+  you when it's ready," and chat apps that let you keep typing while an upload finishes.
+</div>
+
+<h2>What this unlocks for you</h2>
+
+<ul>
+  <li>You can understand why one slow API can freeze a badly built app</li>
+  <li>You can ask for "background processing" when a task should not block the user</li>
+  <li>You can spot the difference between work being slow and the whole app being stuck</li>
+  <li>You can design AI features that keep the interface usable while the model thinks</li>
+</ul>
+
+<p><strong>Async keeps the line moving. The drink can take time; the cashier should not disappear.</strong></p>
+
+      </article>
+
+      <section class="quiz-wrap">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>✓ Check yourself</span><span class="quiz-score"></span></div>
+
+<div class="q">
+  <p class="q-text">1. What does async mean in plain English?</p>
+  <div class="opts">
+    <button class="opt">Doing every task one at a time until each fully finishes</button>
+    <button class="opt" data-correct>Starting slow work, then letting the program keep moving while it finishes</button>
+    <button class="opt">Making slow tasks magically take zero time</button>
+  </div>
+  <div class="why">Async does not remove the wait. It stops the wait from blocking everything else.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">2. In the coffee shop analogy, what is the async version?</p>
+  <div class="opts">
+    <button class="opt" data-correct>The cashier takes orders while the barista makes drinks in the background</button>
+    <button class="opt">The cashier makes each drink before taking the next order</button>
+    <button class="opt">Customers make their own drinks</button>
+  </div>
+  <div class="why">The line keeps moving because the slow work was handed off.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">3. Which product moment usually needs async thinking?</p>
+  <div class="opts">
+    <button class="opt">Changing the color of a button instantly</button>
+    <button class="opt">Reading a short label already on the page</button>
+    <button class="opt" data-correct>Uploading a video, calling an AI model, or waiting for a payment provider</button>
+  </div>
+  <div class="why">Network calls, big files, and model runs take time. Async keeps the rest of the app responsive.</div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="complete-bar" id="cc-complete-bar"></section>
+
+      <section class="related">
+        <h3>Related lessons</h3>
+        <div class="chips" id="cc-related"></div>
+      </section>
+
+      <nav class="pager" id="cc-pager"></nav>
+    </div>
+  </main>
+
+  <footer id="cc-footer"></footer>
+  <script src="app.js"></script>
+  <script>
+
+(function () {
+  var names = ["Ava", "Ben", "Cam"];
+  var busy = false;
+  function g(id) { return document.getElementById(id); }
+  function chip(name, tone) { return '<span style="font-family:var(--sans); font-size:0.75rem; font-weight:800; padding:4px 8px; border-radius:999px; border:1px solid var(--border); background:' + tone + ';">' + name + '</span>'; }
+  function reset() {
+    busy = false;
+    g("as-line").innerHTML = names.map(function (n) { return chip(n, 'var(--accent-faint)'); }).join('');
+    g("as-work").innerHTML = '';
+    g("as-done").innerHTML = '';
+    g("as-log").innerHTML = 'Three customers are waiting. Try sync first, then reset and try async.';
+  }
+  function wait(ms, fn) { return setTimeout(fn, ms); }
+  g("as-sync").addEventListener("click", function () {
+    if (busy) return; busy = true; reset(); busy = true;
+    g("as-log").innerHTML = "Sync mode: cashier vanishes to make Ava's drink. Ben and Cam wait behind the latte.";
+    wait(500, function () { g("as-line").innerHTML = names.slice(1).map(function (n) { return chip(n, 'var(--accent-faint)'); }).join(''); g("as-work").innerHTML = chip('Ava brewing', 'var(--bg-deep)'); });
+    wait(1200, function () { g("as-done").innerHTML += chip('Ava ✓', 'var(--good-soft)'); g("as-work").innerHTML = chip('Ben brewing', 'var(--bg-deep)'); g("as-line").innerHTML = chip('Cam', 'var(--accent-faint)'); g("as-log").innerHTML = "Still sync: only now can Ben's drink start."; });
+    wait(1900, function () { g("as-done").innerHTML += chip('Ben ✓', 'var(--good-soft)'); g("as-work").innerHTML = chip('Cam brewing', 'var(--bg-deep)'); g("as-line").innerHTML = ''; });
+    wait(2600, function () { g("as-done").innerHTML += chip('Cam ✓', 'var(--good-soft)'); g("as-work").innerHTML = ''; g("as-log").innerHTML = 'Sync finished, but the line was blocked the whole time.'; busy = false; });
+  });
+  g("as-async").addEventListener("click", function () {
+    if (busy) return; busy = true; reset(); busy = true;
+    g("as-log").innerHTML = 'Async mode: cashier takes all three orders and hands drinks to the barista lane.';
+    wait(350, function () { g("as-line").innerHTML = ''; g("as-work").innerHTML = names.map(function (n) { return chip(n + ' brewing', 'var(--bg-deep)'); }).join(''); });
+    wait(1200, function () { g("as-done").innerHTML = names.map(function (n) { return chip(n + ' ✓', 'var(--good-soft)'); }).join(''); g("as-work").innerHTML = ''; g("as-log").innerHTML = 'Async finished. Same drinks, but the cashier kept taking orders while the slow work happened.'; busy = false; });
+  });
+  g("as-reset").addEventListener("click", reset);
+  reset();
+})();
+
+  </script>
+</body>
+</html>

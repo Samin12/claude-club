@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pull Request — Claude Club</title>
+  <meta name="description" content="Pull Request, explained in plain English: a proposed change, put up for review. With an interactive review and merge board." />
+  <meta name="theme-color" content="#f2eee3" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="82" font-size="88" fill="%23d97757">✳</text></svg>' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-slug="pull-request" data-related="branch,github,commit,open-source,markdown">
+  <nav id="cc-nav"></nav>
+
+  <main>
+    <div class="wrap">
+
+      <header class="lesson-head">
+        <div class="topic-label" id="cc-topic-label"></div>
+        <h1>Pull Request</h1>
+        <p class="tldr"><b>TLDR</b>A proposed change, put up for review.</p>
+      </header>
+
+      <article class="prose">
+
+<p>
+  Imagine the restaurant wants to change the menu. A cook does not sprint into the
+  dining room and swap every printed menu by surprise. They put the new dish on a
+  review board: here is what changed, here is why, please taste it before we serve it.
+</p>
+
+<p>
+  A pull request is that review board for code. You made changes on a
+  <a href="branch.html">branch</a>, collected them into a clear proposal, and asked the
+  team to look before those changes land in the main project.
+</p>
+
+<p><strong>A pull request is a proposed change, packaged so people can review, discuss, test, and merge it safely.</strong></p>
+
+<section class="widget" aria-label="Pull request review board">
+  <div class="widget-bar"><span class="dot"></span> Try it — review and merge</div>
+  <div class="widget-body">
+    <p style="margin-bottom:0.9rem; color:var(--ink-soft);">
+      You have a branch with three commits. Open a pull request, run the checks,
+      handle feedback, and merge only when the board is clean.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.7rem; margin-bottom:0.9rem;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>🌿 Branch</b><br><span style="color:var(--muted); font-size:0.82rem;">add-checkout-copy</span><br><span id="pr-branch" style="font-family:var(--mono); font-size:0.78rem;">3 commits ready</span>
+      </div>
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>📋 Pull request</b><br><span id="pr-state" style="color:var(--muted); font-size:0.82rem;">not opened yet</span><br><span id="pr-checks" style="font-family:var(--mono); font-size:0.78rem;">checks waiting</span>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.75rem;">
+        <b>🚢 Main project</b><br><span style="color:var(--muted); font-size:0.82rem;">what users get</span><br><span id="pr-main" style="font-family:var(--mono); font-size:0.78rem;">unchanged</span>
+      </div>
+    </div>
+
+    <div class="wrow" style="margin-bottom:0.8rem;">
+      <button class="wbtn primary" id="pr-open">1 · Open PR</button>
+      <button class="wbtn" id="pr-check" disabled>2 · Run checks</button>
+      <button class="wbtn" id="pr-fix" disabled>3 · Make requested fix</button>
+      <button class="wbtn" id="pr-approve" disabled>4 · Approve</button>
+      <button class="wbtn" id="pr-merge" disabled>5 · Merge</button>
+    </div>
+
+    <div class="wlog" id="pr-log"><span class="dim">The branch is ready. Open a pull request so the change can be reviewed before it reaches main.</span></div>
+  </div>
+  <p class="widget-hint">Notice the gate: the main project stays unchanged until review, checks, and approval all pass.</p>
+</section>
+
+<h2>The pull request is where the conversation happens</h2>
+
+<p>
+  A <a href="commit.html">commit</a> says, "I changed this snapshot." A pull request says,
+  "Here is the whole change, please review it as one package." Reviewers can read the
+  diff, ask questions, suggest edits, and see automatic checks pass or fail. The work is
+  visible before it becomes permanent.
+</p>
+
+<p>
+  That is why pull requests feel slower than just pushing straight to main — they add a
+  turnstile on purpose. The few minutes spent reviewing are cheaper than surprising every
+  user with a broken checkout page. Good teams do not avoid mistakes by being perfect;
+  they build gates where mistakes get caught early.
+</p>
+
+<h2>Why AI builders should care</h2>
+
+<p>
+  When Claude writes code for you, a pull request is the cleanest way to inspect the
+  result. You can ask it to open a PR with a plain-English summary, screenshots, test
+  output, and a short risk note. Then a human can review the exact change instead of
+  trusting a wall of chat.
+</p>
+
+<div class="callout">
+  Strong prompt: <em>"Put this work on a branch and open a pull request. Include what
+  changed, how you tested it, and anything risky I should review."</em> That turns agent
+  work from mystery meat into a reviewable proposal.
+</div>
+
+<h2>What this unlocks for you</h2>
+
+<ul>
+  <li>You can separate trying a change from shipping a change</li>
+  <li>You can review AI-written code without digging through the whole project</li>
+  <li>You can keep <a href="github.html">GitHub</a> as the source of truth for decisions</li>
+  <li>You can merge with receipts: comments, checks, approvals, and history all in one place</li>
+</ul>
+
+<p><strong>A pull request is the difference between "I changed it" and "I propose we change it."</strong></p>
+
+      </article>
+
+      <section class="quiz-wrap">
+        <div class="quiz" data-quiz>
+          <div class="quiz-bar"><span>✓ Check yourself</span><span class="quiz-score"></span></div>
+
+<div class="q">
+  <p class="q-text">1. What is the safest description of a pull request?</p>
+  <div class="opts">
+    <button class="opt">A final change that bypasses review</button>
+    <button class="opt" data-correct>A proposed change that people can review, test, discuss, and then merge</button>
+    <button class="opt">A backup copy of your laptop</button>
+  </div>
+  <div class="why">A pull request is a proposal, not the final landing. It gives the team a place to inspect the change before it hits main.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">2. In the widget, why did main stay unchanged until the final merge?</p>
+  <div class="opts">
+    <button class="opt" data-correct>The branch is separate; the PR must pass review and checks before main gets the change</button>
+    <button class="opt">GitHub waits one hour before showing new code</button>
+    <button class="opt">Main can only change when the computer restarts</button>
+  </div>
+  <div class="why">That separation is the whole safety trick: branch first, review in the PR, merge only when ready.</div>
+</div>
+
+<div class="q">
+  <p class="q-text">3. Why are pull requests especially useful when Claude writes code for you?</p>
+  <div class="opts">
+    <button class="opt">They make the code private forever</button>
+    <button class="opt">They remove the need to test anything</button>
+    <button class="opt" data-correct>They turn AI work into a reviewable package with a diff, summary, checks, and discussion</button>
+  </div>
+  <div class="why">A PR gives you receipts. You can review exactly what changed instead of trusting a chat transcript.</div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="complete-bar" id="cc-complete-bar"></section>
+
+      <section class="related">
+        <h3>Related lessons</h3>
+        <div class="chips" id="cc-related"></div>
+      </section>
+
+      <nav class="pager" id="cc-pager"></nav>
+    </div>
+  </main>
+
+  <footer id="cc-footer"></footer>
+  <script src="app.js"></script>
+  <script>
+
+(function () {
+  var opened = false, checked = false, fixed = false, approved = false, merged = false;
+  function g(id) { return document.getElementById(id); }
+  function paint(msg) {
+    g("pr-state").textContent = merged ? "merged into main" : approved ? "approved" : fixed ? "changes addressed" : checked ? "review requested changes" : opened ? "open for review" : "not opened yet";
+    g("pr-checks").textContent = checked ? "tests passed ✓" : "checks waiting";
+    g("pr-main").textContent = merged ? "new code live ✓" : "unchanged";
+    g("pr-log").innerHTML = msg;
+    g("pr-check").disabled = !opened || checked;
+    g("pr-fix").disabled = !checked || fixed;
+    g("pr-approve").disabled = !fixed || approved;
+    g("pr-merge").disabled = !approved || merged;
+  }
+  g("pr-open").addEventListener("click", function () { opened = true; paint("📋 Pull request opened. Reviewers can now see the three commits as one proposed change."); });
+  g("pr-check").addEventListener("click", function () { checked = true; paint("🧪 Checks passed, but a reviewer asked for clearer button copy. Good catch before users saw it."); });
+  g("pr-fix").addEventListener("click", function () { fixed = true; paint("✍️ Requested fix added to the same PR. The proposal now includes the original work plus the review change."); });
+  g("pr-approve").addEventListener("click", function () { approved = true; paint("✅ Approved. The team is saying: this proposed change is safe to land."); });
+  g("pr-merge").addEventListener("click", function () { merged = true; paint("🚢 Merged. Only now did the main project receive the branch changes."); });
+  paint("The branch is ready. Open a pull request so the change can be reviewed before it reaches main.");
+})();
+
+  </script>
+</body>
+</html>
